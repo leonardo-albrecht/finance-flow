@@ -1,0 +1,25 @@
+import { StyleSheet, Text, View } from 'react-native';
+
+import { colors, spacing, typography } from '@/theme';
+
+type EmptyStateProps = {
+  title: string;
+  description: string;
+};
+
+export function EmptyState({ title, description }: EmptyStateProps) {
+  return (
+    <View style={styles.container}>
+      <Text accessibilityRole="header" style={styles.title}>
+        {title}
+      </Text>
+      <Text style={styles.description}>{description}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.sm },
+  title: { ...typography.title, color: colors.text, textAlign: 'center' },
+  description: { ...typography.body, color: colors.textMuted, textAlign: 'center' },
+});
