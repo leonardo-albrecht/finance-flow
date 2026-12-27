@@ -2,7 +2,7 @@
 
 Personal finance app for Android and iOS, built with React Native and Expo.
 
-> **Status:** in development. Navigation and base UI are in place; the features below are planned.
+> **Status:** in development. Navigation, base UI and the database schema are in place; the features below are planned.
 
 ## Planned features
 
@@ -16,10 +16,10 @@ Screenshots will be added once the screens exist.
 
 ## Tech stack
 
-In use: React Native, Expo SDK 58, Expo Router, TypeScript (strict), Jest, React Native Testing
+In use: Supabase (Postgres schema), React Native, Expo SDK 58, Expo Router, TypeScript (strict), Jest, React Native Testing
 Library, ESLint, Prettier and GitHub Actions.
 
-Planned: Supabase, TanStack Query, Zustand, React Hook Form and Zod.
+Planned: Supabase Auth and client, TanStack Query, Zustand, React Hook Form and Zod.
 
 ## Getting started
 
@@ -45,10 +45,26 @@ src/
   components/ui/  shared accessible components
   theme/          colors, spacing, typography
   __tests__/      navigation tests
+supabase/
+  migrations/     schema, Row Level Security and triggers
+  tests/          pgTAP tests
 ```
 
-Feature modules (`src/features/<name>`) and database migrations (`supabase/`) are added as each stage needs them. The app will talk to Supabase directly, with
+Feature modules (`src/features/<name>`) are added as each stage needs them. The app will talk to Supabase directly, with
 authorization enforced in the database through Row Level Security.
+
+## Database
+
+Money is stored as integer cents. Every table has Row Level Security, and composite foreign keys
+prevent a row from referencing another user's account or category.
+
+Running the database tests locally requires Docker:
+
+```bash
+npm run db:start
+npm run db:test
+npm run db:lint
+```
 
 ## Quality checks
 
