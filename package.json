@@ -44,7 +44,7 @@
     "test": "jest",
     "db:start": "supabase db start",
     "db:test": "supabase test db",
-    "db:lint": "supabase db lint --fail-on warning"
+    "db:lint": "supabase db lint --schema public --fail-on warning"
   },
   "private": true,
   "engines": {
