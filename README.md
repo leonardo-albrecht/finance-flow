@@ -2,7 +2,7 @@
 
 Personal finance app for Android and iOS, built with React Native and Expo.
 
-> **Status:** in development. The project foundation is in place; the features below are planned.
+> **Status:** in development. Navigation and base UI are in place; the features below are planned.
 
 ## Planned features
 
@@ -38,12 +38,16 @@ No environment variables are needed yet.
 
 ```text
 src/
-  app/          Expo Router routes (screen composition only)
-  __tests__/    app-level tests
+  app/
+    (auth)/       sign in, sign up
+    (app)/(tabs)/ summary, transactions, budgets, settings
+    (app)/        accounts, categories, new transaction
+  components/ui/  shared accessible components
+  theme/          colors, spacing, typography
+  __tests__/      navigation tests
 ```
 
-Feature modules (`src/features/<name>`), shared UI (`src/components/ui`) and database migrations
-(`supabase/`) are added as each stage needs them. The app will talk to Supabase directly, with
+Feature modules (`src/features/<name>`) and database migrations (`supabase/`) are added as each stage needs them. The app will talk to Supabase directly, with
 authorization enforced in the database through Row Level Security.
 
 ## Quality checks
