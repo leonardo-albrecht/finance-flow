@@ -55,14 +55,21 @@ export function resetFakeDatabase() {
 
 // Mirrors the unique index on active category names.
 const isDuplicate = (table: string, candidate: Row) =>
-  table === 'categories' &&
-  rowsOf(table).some(
-    (row) =>
-      row.id !== candidate.id &&
-      row.archived_at === null &&
-      row.kind === candidate.kind &&
-      String(row.name).toLowerCase() === String(candidate.name).toLowerCase(),
-  );
+  (table === 'budgets' &&
+    rowsOf(table).some(
+      (row) =>
+        row.id !== candidate.id &&
+        row.category_id === candidate.category_id &&
+        row.month === candidate.month,
+    )) ||
+  (table === 'categories' &&
+    rowsOf(table).some(
+      (row) =>
+        row.id !== candidate.id &&
+        row.archived_at === null &&
+        row.kind === candidate.kind &&
+        String(row.name).toLowerCase() === String(candidate.name).toLowerCase(),
+    ));
 
 const DUPLICATE: Result = {
   data: null,

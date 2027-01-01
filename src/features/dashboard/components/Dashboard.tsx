@@ -109,6 +109,6 @@ const styles = StyleSheet.create({
   value: { ...typography.title, color: colors.text },
   section: { ...typography.label, color: colors.text, marginTop: spacing.md },
   bar: { gap: spacing.xs },
-  track: { height: spacing.sm, borderRadius: radius.md, backgroundColor: '#e5e7eb' },
+  track: { height: spacing.sm, borderRadius: radius.md, backgroundColor: colors.track },
   fill: { height: spacing.sm, borderRadius: radius.md },
 });
