@@ -9,8 +9,12 @@ export default function AppLayout() {
   return (
     <Stack screenOptions={{ headerTintColor: colors.primary }}>
       <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Início' }} />
-      <Stack.Screen name="accounts" options={{ title: 'Contas' }} />
-      <Stack.Screen name="categories" options={{ title: 'Categorias' }} />
+      <Stack.Screen name="accounts/index" options={{ title: 'Contas' }} />
+      <Stack.Screen name="accounts/new" options={{ title: 'Nova conta' }} />
+      <Stack.Screen name="accounts/[id]" options={{ title: 'Editar conta' }} />
+      <Stack.Screen name="categories/index" options={{ title: 'Categorias' }} />
+      <Stack.Screen name="categories/new" options={{ title: 'Nova categoria' }} />
+      <Stack.Screen name="categories/[id]" options={{ title: 'Editar categoria' }} />
       <Stack.Screen
         name="transactions/new"
         options={{ title: 'Nova transação', presentation: 'modal' }}
