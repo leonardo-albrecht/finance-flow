@@ -26,14 +26,17 @@ export function AccountList({ onCreate, onEdit }: AccountListProps) {
             ListEmptyComponent={
               <EmptyState title="Nenhuma conta" description="Crie sua primeira conta." />
             }
-            renderItem={({ item }) => (
-              <ListRow
-                title={item.name}
-                description={`${ACCOUNT_TYPE_LABELS[item.type]} · Saldo inicial ${formatMoney(item.initial_balance_cents)}`}
-                accessibilityLabel={`Editar ${item.name}`}
-                onPress={() => onEdit(item.id)}
-              />
-            )}
+            renderItem={({ item }) => {
+              const description = `${ACCOUNT_TYPE_LABELS[item.type]} · Saldo inicial ${formatMoney(item.initial_balance_cents)}`;
+              return (
+                <ListRow
+                  title={item.name}
+                  description={description}
+                  accessibilityLabel={`Editar ${item.name}, ${description}`}
+                  onPress={() => onEdit(item.id)}
+                />
+              );
+            }}
           />
         )}
       </QueryBoundary>

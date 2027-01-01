@@ -15,7 +15,6 @@ export function ListRow({ title, description, swatch, accessibilityLabel, onPres
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityHint={description}
       onPress={onPress}
       style={({ pressed }) => [styles.row, pressed && styles.pressed]}
     >

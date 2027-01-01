@@ -1,14 +1,15 @@
-import { ActivityIndicator, FlatList, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
 
 import { Button } from '@/components/ui/Button';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
+import { ErrorText } from '@/components/ui/ErrorText';
 import { ListRow } from '@/components/ui/ListRow';
 import { messageOf } from '@/lib/data-error';
 import { formatDate } from '@/lib/dates';
 import { useFilters } from '@/lib/filters-store';
 import { formatMoney } from '@/lib/money';
-import { colors, spacing, typography } from '@/theme';
+import { colors, spacing } from '@/theme';
 
 import type { Transaction } from '../api/transactions-api';
 import { useTransactionList } from '../hooks/use-transactions';
@@ -58,7 +59,7 @@ export function TransactionList({ onCreate, onEdit }: TransactionListProps) {
               title={title}
               swatch={item.categories.color}
               description={`${signed(item)} · ${date} · ${item.accounts.name}`}
-              accessibilityLabel={`Editar ${title}, ${signed(item)}, ${date}`}
+              accessibilityLabel={`Editar ${title}, ${signed(item)}, ${date}, ${item.accounts.name}`}
               onPress={() => onEdit(item.id)}
             />
           );
@@ -66,11 +67,7 @@ export function TransactionList({ onCreate, onEdit }: TransactionListProps) {
         ListFooterComponent={
           list.hasNextPage ? (
             <View style={styles.footer}>
-              {list.isFetchNextPageError ? (
-                <Text accessible accessibilityRole="alert" style={styles.error}>
-                  {messageOf(list.error)}
-                </Text>
-              ) : null}
+              {list.isFetchNextPageError ? <ErrorText>{messageOf(list.error)}</ErrorText> : null}
               <Button
                 label="Carregar mais"
                 variant="secondary"
@@ -97,5 +94,4 @@ const styles = StyleSheet.create({
   fill: { flex: 1 },
   list: { flexGrow: 1, gap: spacing.sm },
   footer: { gap: spacing.sm },
-  error: { ...typography.body, color: colors.danger },
 });
