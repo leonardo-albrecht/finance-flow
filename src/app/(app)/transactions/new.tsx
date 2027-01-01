@@ -1,13 +1,14 @@
-import { EmptyState } from '@/components/ui/EmptyState';
+import { router } from 'expo-router';
+
 import { Screen } from '@/components/ui/Screen';
+import { NewTransaction } from '@/features/transactions';
+
+const close = () => (router.canGoBack() ? router.back() : router.replace('/transactions'));
 
 export default function NewTransactionScreen() {
   return (
     <Screen>
-      <EmptyState
-        title="Formulário em construção"
-        description="O lançamento de transações chega na etapa 6."
-      />
+      <NewTransaction onDone={close} onCreateAccount={() => router.push('/accounts/new')} />
     </Screen>
   );
 }
