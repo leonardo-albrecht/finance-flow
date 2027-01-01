@@ -2,12 +2,12 @@
 
 Personal finance app for Android and iOS, built with React Native and Expo.
 
-> **Status:** in development. Authentication, navigation and the database schema are in place; the other features are planned.
+> **Status:** in development. Authentication, accounts and categories are in place; the other features are planned.
 
 ## Planned features
 
 - Email and password authentication (implemented)
-- Accounts and categories
+- Accounts and categories (implemented)
 - Income and expense tracking
 - Monthly summary and filters
 - Budgets per category
@@ -16,10 +16,10 @@ Screenshots will be added once the screens exist.
 
 ## Tech stack
 
-In use: Supabase (Postgres and Auth), React Hook Form, Zod, React Native, Expo SDK 58, Expo Router, TypeScript (strict), Jest, React Native Testing
+In use: Supabase (Postgres and Auth), TanStack Query, React Hook Form, Zod, React Native, Expo SDK 58, Expo Router, TypeScript (strict), Jest, React Native Testing
 Library, ESLint, Prettier and GitHub Actions.
 
-Planned: TanStack Query and Zustand.
+Planned: Zustand.
 
 ## Getting started
 
@@ -45,7 +45,7 @@ src/
     (auth)/       sign in, sign up
     (app)/(tabs)/ summary, transactions, budgets, settings
     (app)/        accounts, categories, new transaction
-  features/auth/  api, session provider, forms and schemas
+  features/       auth, accounts and categories: api, hooks, components and schemas
   lib/            Supabase client, encrypted session storage, env validation
   components/ui/  shared accessible components
   theme/          colors, spacing, typography

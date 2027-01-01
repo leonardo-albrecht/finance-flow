@@ -23,12 +23,14 @@ describe('navigation', () => {
     ['/transactions', 'Nenhuma transação'],
     ['/budgets', 'Nenhum orçamento'],
     ['/accounts', 'Nenhuma conta'],
+    ['/accounts/new', 'Dados da conta'],
     ['/categories', 'Nenhuma categoria'],
+    ['/categories/new', 'Dados da categoria'],
     ['/transactions/new', 'Formulário em construção'],
   ])('renders %s', async (url, title) => {
     await openApp(url);
 
-    expect(screen.getByRole('header', { name: title })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: title })).toBeOnTheScreen();
   });
 
   it.each([
@@ -58,7 +60,7 @@ const type = async (label: string, value: string) => {
 describe('authentication', () => {
   beforeEach(() => resetFakeSupabase());
 
-  it.each(['/', '/transactions', '/settings', '/accounts', '/transactions/new'])(
+  it.each(['/', '/transactions', '/settings', '/accounts', '/accounts/new', '/categories/new'])(
     'keeps %s private',
     async (url) => {
       await openApp(url);

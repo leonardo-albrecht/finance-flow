@@ -1,5 +1,7 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 
+import { from, resetFakeDatabase } from './fake-database';
+
 type Listener = (event: AuthChangeEvent, session: Session | null) => void;
 type Credentials = { email: string; password: string };
 type FakeError = { code?: string; name: string; message: string };
@@ -36,10 +38,11 @@ export const auth = {
   }),
 };
 
-export const supabase = { auth };
+export const supabase = { auth, from };
 
 export function resetFakeSupabase(initialSession: Session | null = null) {
   session = initialSession;
   listeners.clear();
+  resetFakeDatabase();
   jest.clearAllMocks();
 }

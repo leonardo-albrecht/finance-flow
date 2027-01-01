@@ -1,6 +1,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { createContext, type ReactNode, use, useCallback, useEffect, useState } from 'react';
 
+import { queryClient } from '@/lib/query-client';
 import { supabase } from '@/lib/supabase';
 
 type Status = 'loading' | 'error' | 'signedOut' | 'signedIn';
@@ -28,6 +29,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       // The first read is handled above, where its failure can be detected.
+      // Cached rows belong to whoever was signed in; the next user must not see them.
+      if (event === 'SIGNED_OUT') queryClient.clear();
       if (event !== 'INITIAL_SESSION') apply(statusOf(session));
     });
 
