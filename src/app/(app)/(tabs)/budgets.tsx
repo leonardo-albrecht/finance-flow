@@ -1,12 +1,14 @@
-import { EmptyState } from '@/components/ui/EmptyState';
+import { router } from 'expo-router';
+
 import { Screen } from '@/components/ui/Screen';
+import { BudgetList } from '@/features/budgets';
 
 export default function BudgetsScreen() {
   return (
     <Screen>
-      <EmptyState
-        title="Nenhum orçamento"
-        description="Os limites por categoria vão aparecer aqui."
+      <BudgetList
+        onCreate={() => router.push('/budgets/new')}
+        onEdit={(id) => router.push({ pathname: '/budgets/[id]', params: { id } })}
       />
     </Screen>
   );
