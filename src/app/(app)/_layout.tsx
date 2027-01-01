@@ -19,6 +19,7 @@ export default function AppLayout() {
         name="transactions/new"
         options={{ title: 'Nova transação', presentation: 'modal' }}
       />
+      <Stack.Screen name="transactions/[id]" options={{ title: 'Editar transação' }} />
     </Stack>
   );
 }

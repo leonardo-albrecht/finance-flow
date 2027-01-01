@@ -26,7 +26,7 @@ describe('navigation', () => {
     ['/accounts/new', 'Dados da conta'],
     ['/categories', 'Nenhuma categoria'],
     ['/categories/new', 'Dados da categoria'],
-    ['/transactions/new', 'Formulário em construção'],
+    ['/transactions/new', 'Crie uma conta primeiro'],
   ])('renders %s', async (url, title) => {
     await openApp(url);
 

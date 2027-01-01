@@ -9,10 +9,11 @@ type ChoiceGroupProps<T extends string> = {
   choices: readonly Choice<T>[];
   value: T;
   onChange: (value: T) => void;
+  error?: string;
 };
 
 export function ChoiceGroup<T extends string>(props: ChoiceGroupProps<T>) {
-  const { label, choices, value, onChange } = props;
+  const { label, choices, value, onChange, error } = props;
 
   return (
     <View accessibilityRole="radiogroup" accessibilityLabel={label} style={styles.container}>
@@ -39,6 +40,11 @@ export function ChoiceGroup<T extends string>(props: ChoiceGroupProps<T>) {
           );
         })}
       </View>
+      {error ? (
+        <Text accessible accessibilityRole="alert" style={styles.error}>
+          {error}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -61,4 +67,5 @@ const styles = StyleSheet.create({
   swatch: { width: spacing.md, height: spacing.md, borderRadius: radius.md },
   text: { ...typography.label, color: colors.text },
   checkedText: { color: colors.primary },
+  error: { ...typography.label, color: colors.danger },
 });

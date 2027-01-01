@@ -84,6 +84,7 @@ describe('accounts', () => {
 
     expect(await screen.findByRole('header', { name: 'Nenhuma conta' })).toBeOnTheScreen();
     expect(rowsOf('accounts')[0]?.archived_at).toEqual(expect.any(String));
+    await waitFor(() => expect(screen).toHavePathname('/accounts'));
   });
 
   it('offers a retry when the list cannot be loaded', async () => {
@@ -174,10 +175,12 @@ describe('categories', () => {
 
   it('archives a category', async () => {
     seed('categories', [food]);
-    await openApp('/categories/c1');
+    await openApp('/categories');
+    await press('Editar Alimentação');
     await press('Arquivar');
     await confirmDialog();
 
-    await waitFor(() => expect(rowsOf('categories')[0]?.archived_at).toEqual(expect.any(String)));
+    await waitFor(() => expect(screen).toHavePathname('/categories'));
+    expect(rowsOf('categories')[0]?.archived_at).toEqual(expect.any(String));
   });
 });

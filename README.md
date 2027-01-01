@@ -2,13 +2,13 @@
 
 Personal finance app for Android and iOS, built with React Native and Expo.
 
-> **Status:** in development. Authentication, accounts and categories are in place; the other features are planned.
+> **Status:** in development. Authentication, accounts, categories and transactions are in place; the other features are planned.
 
 ## Planned features
 
 - Email and password authentication (implemented)
 - Accounts and categories (implemented)
-- Income and expense tracking
+- Income and expense tracking (implemented)
 - Monthly summary and filters
 - Budgets per category
 
@@ -45,7 +45,7 @@ src/
     (auth)/       sign in, sign up
     (app)/(tabs)/ summary, transactions, budgets, settings
     (app)/        accounts, categories, new transaction
-  features/       auth, accounts and categories: api, hooks, components and schemas
+  features/       auth, accounts, categories and transactions: api, hooks, components and schemas
   lib/            Supabase client, encrypted session storage, env validation
   components/ui/  shared accessible components
   theme/          colors, spacing, typography
