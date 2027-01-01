@@ -1,6 +1,6 @@
 import type { AuthChangeEvent, Session } from '@supabase/supabase-js';
 
-import { from, resetFakeDatabase } from './fake-database';
+import { from, resetFakeDatabase, rpc } from './fake-database';
 
 type Listener = (event: AuthChangeEvent, session: Session | null) => void;
 type Credentials = { email: string; password: string };
@@ -38,7 +38,7 @@ export const auth = {
   }),
 };
 
-export const supabase = { auth, from };
+export const supabase = { auth, from, rpc };
 
 export function resetFakeSupabase(initialSession: Session | null = null) {
   session = initialSession;

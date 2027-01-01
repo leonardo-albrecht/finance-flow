@@ -7,14 +7,18 @@ type ButtonProps = {
   onPress: () => void;
   variant?: 'primary' | 'secondary';
   disabled?: boolean;
+  /** Needed when the visible label is only a symbol. */
+  accessibilityLabel?: string;
 };
 
-export function Button({ label, onPress, variant = 'primary', disabled = false }: ButtonProps) {
+export function Button(props: ButtonProps) {
+  const { label, onPress, variant = 'primary', disabled = false, accessibilityLabel } = props;
   const isPrimary = variant === 'primary';
 
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}

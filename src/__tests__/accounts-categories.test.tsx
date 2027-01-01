@@ -89,7 +89,7 @@ describe('accounts', () => {
 
   it('offers a retry when the list cannot be loaded', async () => {
     seed('accounts', [bank]);
-    failNextRequest(0, '');
+    failNextRequest('accounts', 0, '');
     await openApp('/accounts');
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/Sem conexão/);
@@ -101,7 +101,7 @@ describe('accounts', () => {
   it('keeps the form open when saving fails', async () => {
     await openApp('/accounts/new');
     await type('Nome', 'Carteira');
-    failNextRequest();
+    failNextRequest('accounts');
     await press('Salvar');
 
     expect(await screen.findByRole('alert')).toHaveTextContent(/Não foi possível/);
