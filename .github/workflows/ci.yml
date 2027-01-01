@@ -22,3 +22,19 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run db:start
+      - run: npm run db:test
+      - run: npm run db:lint
