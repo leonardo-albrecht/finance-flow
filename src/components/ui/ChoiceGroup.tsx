@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { ErrorText } from './ErrorText';
 import { colors, minTouchTarget, radius, spacing, typography } from '@/theme';
 
 type Choice<T extends string> = { value: T; label: string; swatch?: string };
@@ -40,11 +41,7 @@ export function ChoiceGroup<T extends string>(props: ChoiceGroupProps<T>) {
           );
         })}
       </View>
-      {error ? (
-        <Text accessible accessibilityRole="alert" style={styles.error}>
-          {error}
-        </Text>
-      ) : null}
+      {error ? <ErrorText style={typography.label}>{error}</ErrorText> : null}
     </View>
   );
 }
@@ -67,5 +64,4 @@ const styles = StyleSheet.create({
   swatch: { width: spacing.md, height: spacing.md, borderRadius: radius.md },
   text: { ...typography.label, color: colors.text },
   checkedText: { color: colors.primary },
-  error: { ...typography.label, color: colors.danger },
 });

@@ -64,7 +64,7 @@ describe('accounts', () => {
   it('edits an account', async () => {
     seed('accounts', [bank]);
     await openApp('/accounts');
-    await press('Editar Banco');
+    await press(/^Editar Banco,/);
 
     expect(await screen.findByDisplayValue('1.500,00')).toBeOnTheScreen();
     await type('Nome', 'Banco novo');
@@ -76,7 +76,7 @@ describe('accounts', () => {
   it('archives only after confirmation', async () => {
     seed('accounts', [bank]);
     await openApp('/accounts');
-    await press('Editar Banco');
+    await press(/^Editar Banco,/);
     await press('Arquivar');
 
     expect(rowsOf('accounts')[0]?.archived_at).toBeNull();

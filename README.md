@@ -12,7 +12,7 @@ Personal finance app for Android and iOS, built with React Native and Expo.
 - Monthly summary and filters (implemented)
 - Budgets per category (implemented)
 
-Screenshots will be added once the screens exist.
+Screenshots are pending: they will be taken once the app has been checked on a device.
 
 ## Tech stack
 
@@ -42,7 +42,7 @@ src/
   app/
     (auth)/       sign in, sign up
     (app)/(tabs)/ summary, transactions, budgets, settings
-    (app)/        accounts, categories, new transaction
+    (app)/        accounts, categories, transaction and budget forms
   features/       auth, accounts, categories, transactions, dashboard and budgets: api, hooks, components and schemas
   lib/            Supabase client, encrypted session storage, env validation
   components/ui/  shared accessible components
@@ -53,8 +53,18 @@ supabase/
   tests/          pgTAP tests
 ```
 
-Feature modules (`src/features/<name>`) are added as each stage needs them. The app will talk to Supabase directly, with
-authorization enforced in the database through Row Level Security.
+- Routes only compose screens; logic lives in `src/features/<name>`, which expose an `index.ts`.
+- There is no custom backend: the app talks to Supabase, and Row Level Security does authorization.
+- Server data is cached by TanStack Query; Zustand holds only the selected month and filters. Both
+  are cleared on sign out.
+- Monthly totals and balances are computed in the database by `SECURITY INVOKER` functions.
+- The transaction list uses keyset pagination, so new rows do not shift pages.
+
+## Accessibility
+
+Controls have roles and labels, touch targets are at least 48 points, errors are announced, and
+meaning never depends on color alone. Theme and category colors are tested against WCAG AA contrast.
+It has not yet been checked with TalkBack or VoiceOver on a device.
 
 ## Session storage
 

@@ -1,5 +1,6 @@
 import { StyleSheet, Text, TextInput, type TextInputProps, View } from 'react-native';
 
+import { ErrorText } from './ErrorText';
 import { colors, minTouchTarget, radius, spacing, typography } from '@/theme';
 
 type TextFieldProps = Omit<TextInputProps, 'style' | 'accessibilityLabel'> & {
@@ -18,11 +19,7 @@ export function TextField({ label, error, ...inputProps }: TextFieldProps) {
         placeholderTextColor={colors.textMuted}
         style={[styles.input, error ? styles.inputError : null]}
       />
-      {error ? (
-        <Text accessible accessibilityRole="alert" style={styles.error}>
-          {error}
-        </Text>
-      ) : null}
+      {error ? <ErrorText style={typography.label}>{error}</ErrorText> : null}
     </View>
   );
 }
@@ -40,5 +37,4 @@ const styles = StyleSheet.create({
     color: colors.text,
   },
   inputError: { borderColor: colors.danger },
-  error: { ...typography.label, color: colors.danger },
 });

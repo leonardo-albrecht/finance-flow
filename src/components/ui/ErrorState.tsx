@@ -1,7 +1,8 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { colors, spacing, typography } from '@/theme';
+import { spacing } from '@/theme';
 
+import { ErrorText } from './ErrorText';
 import { Button } from './Button';
 
 type ErrorStateProps = {
@@ -12,9 +13,7 @@ type ErrorStateProps = {
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
     <View style={styles.container}>
-      <Text accessible accessibilityRole="alert" style={styles.message}>
-        {message}
-      </Text>
+      <ErrorText style={styles.message}>{message}</ErrorText>
       <Button label="Tentar novamente" onPress={onRetry} />
     </View>
   );
@@ -22,5 +21,5 @@ export function ErrorState({ message, onRetry }: ErrorStateProps) {
 
 const styles = StyleSheet.create({
   container: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
-  message: { ...typography.body, color: colors.danger, textAlign: 'center' },
+  message: { textAlign: 'center' },
 });
