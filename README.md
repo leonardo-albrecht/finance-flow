@@ -2,11 +2,11 @@
 
 Personal finance app for Android and iOS, built with React Native and Expo.
 
-> **Status:** in development. Navigation, base UI and the database schema are in place; the features below are planned.
+> **Status:** in development. Authentication, navigation and the database schema are in place; the other features are planned.
 
 ## Planned features
 
-- Email and password authentication
+- Email and password authentication (implemented)
 - Accounts and categories
 - Income and expense tracking
 - Monthly summary and filters
@@ -16,10 +16,10 @@ Screenshots will be added once the screens exist.
 
 ## Tech stack
 
-In use: Supabase (Postgres schema), React Native, Expo SDK 58, Expo Router, TypeScript (strict), Jest, React Native Testing
+In use: Supabase (Postgres and Auth), React Hook Form, Zod, React Native, Expo SDK 58, Expo Router, TypeScript (strict), Jest, React Native Testing
 Library, ESLint, Prettier and GitHub Actions.
 
-Planned: Supabase Auth and client, TanStack Query, Zustand, React Hook Form and Zod.
+Planned: TanStack Query and Zustand.
 
 ## Getting started
 
@@ -29,10 +29,13 @@ Requirements: Node.js 22 and a device with Expo Go (SDK 58) or an emulator.
 git clone https://github.com/leonardo-albrecht/finance-flow.git
 cd finance-flow
 npm ci
+cp .env.example .env   # then fill in your Supabase URL and publishable key
 npm start
 ```
 
-No environment variables are needed yet.
+The app needs a Supabase project with the migrations applied (`npx supabase link` and
+`npx supabase db push`). For the demo setup, "Confirm email" is turned off in the dashboard; keep it
+on in production.
 
 ## Architecture
 
@@ -42,6 +45,8 @@ src/
     (auth)/       sign in, sign up
     (app)/(tabs)/ summary, transactions, budgets, settings
     (app)/        accounts, categories, new transaction
+  features/auth/  api, session provider, forms and schemas
+  lib/            Supabase client, encrypted session storage, env validation
   components/ui/  shared accessible components
   theme/          colors, spacing, typography
   __tests__/      navigation tests
@@ -52,6 +57,11 @@ supabase/
 
 Feature modules (`src/features/<name>`) are added as each stage needs them. The app will talk to Supabase directly, with
 authorization enforced in the database through Row Level Security.
+
+## Session storage
+
+The session is encrypted with AES-256 and stored in AsyncStorage; only the key goes to SecureStore,
+which cannot hold large values. This follows Supabase's guidance for Expo.
 
 ## Database
 
