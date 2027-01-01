@@ -1,6 +1,8 @@
 import { z } from 'zod';
 
 import { assertOk } from '@/lib/data-error';
+import { monthRange } from '@/lib/dates';
+import type { TransactionFilters } from '@/lib/filters-store';
 import { supabase } from '@/lib/supabase';
 
 import { TRANSACTION_KINDS, type TransactionValues } from '../schemas/transaction-schema';
@@ -44,8 +46,20 @@ const after = ({ occurred_on, created_at, id }: Cursor) =>
     `and(occurred_on.eq.${occurred_on},created_at.eq."${created_at}",id.lt.${id})`,
   ].join(',');
 
-export async function listTransactions(cursor: Cursor | null): Promise<Transaction[]> {
+export type ListFilters = Omit<TransactionFilters, 'onlyMonth'> & { month: string | null };
+
+export async function listTransactions(
+  cursor: Cursor | null,
+  filters: ListFilters,
+): Promise<Transaction[]> {
   let query = supabase.from('transactions').select(COLUMNS);
+  if (filters.month) {
+    const { start, nextStart } = monthRange(filters.month);
+    query = query.gte('occurred_on', start).lt('occurred_on', nextStart);
+  }
+  if (filters.kind) query = query.eq('kind', filters.kind);
+  if (filters.accountId) query = query.eq('account_id', filters.accountId);
+  if (filters.categoryId) query = query.eq('category_id', filters.categoryId);
   if (cursor) query = query.or(after(cursor));
   const response = await query
     .order('occurred_on', { ascending: false })

@@ -3,7 +3,7 @@ type FakeDbError = { code: string; message: string };
 type Result = { data: Row | Row[] | null; error: FakeDbError | null; status: number };
 
 const tables = new Map<string, Row[]>();
-let failure: { error: FakeDbError; status: number } | null = null;
+let failure: { target: string; error: FakeDbError; status: number } | null = null;
 let nextId = 0;
 
 export const rowsOf = (table: string): Row[] => tables.get(table) ?? [];
@@ -15,12 +15,39 @@ export function seed(table: string, rows: Row[]) {
   );
 }
 
-/** Makes the next request fail. Status 0 is how supabase-js reports a network failure. */
-export function failNextRequest(status = 500, code = 'XX000') {
-  failure = { error: { code, message: 'fake failure' }, status };
+/**
+ * Makes the next request to a table or function fail. Status 0 is how supabase-js reports a
+ * network failure.
+ */
+export function failNextRequest(target: string, status = 500, code = 'XX000') {
+  failure = { target, error: { code, message: 'fake failure' }, status };
+}
+
+function takeFailure(target: string) {
+  if (failure?.target !== target) return null;
+  const { error, status } = failure;
+  failure = null;
+  return { data: null, error, status };
+}
+
+type RpcHandler = (args: Row) => Row[];
+
+const procedures = new Map<string, RpcHandler>();
+let calls: [string, Row][] = [];
+
+export const setRpc = (name: string, handler: RpcHandler) => procedures.set(name, handler);
+export const rpcCalls = () => calls;
+
+export async function rpc(name: string, args: Row) {
+  calls.push([name, args]);
+  return (
+    takeFailure(name) ?? { data: procedures.get(name)?.(args) ?? [], error: null, status: 200 }
+  );
 }
 
 export function resetFakeDatabase() {
+  procedures.clear();
+  calls = [];
   tables.clear();
   failure = null;
   nextId = 0;
@@ -79,8 +106,11 @@ export function from(table: string) {
   let selected = '';
   let single = false;
 
+  const ranges: Predicate[] = [];
+
   const matches = (row: Row) =>
     filters.every(([column, value]) => row[column] === value) &&
+    ranges.every((test) => test(row)) &&
     (alternatives.length === 0 || alternatives.some((test) => test(row)));
   const one = (rows: Row[]): Result => {
     const [row] = rows;
@@ -90,11 +120,8 @@ export function from(table: string) {
   };
 
   const run = (): Result => {
-    if (failure) {
-      const { error, status } = failure;
-      failure = null;
-      return { data: null, error, status };
-    }
+    const failed = takeFailure(table);
+    if (failed) return failed;
     if (action.type === 'insert') {
       nextId += 1;
       // The database fills these columns by default.
@@ -145,6 +172,14 @@ export function from(table: string) {
     },
     delete: () => {
       action = { type: 'delete' };
+      return builder;
+    },
+    gte: (column: string, value: string) => {
+      ranges.push((row) => String(row[column]) >= value);
+      return builder;
+    },
+    lt: (column: string, value: string) => {
+      ranges.push((row) => String(row[column]) < value);
       return builder;
     },
     or: (filter: string) => {

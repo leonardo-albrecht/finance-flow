@@ -6,11 +6,13 @@ import { ErrorState } from '@/components/ui/ErrorState';
 import { ListRow } from '@/components/ui/ListRow';
 import { messageOf } from '@/lib/data-error';
 import { formatDate } from '@/lib/dates';
+import { useFilters } from '@/lib/filters-store';
 import { formatMoney } from '@/lib/money';
 import { colors, spacing, typography } from '@/theme';
 
 import type { Transaction } from '../api/transactions-api';
 import { useTransactionList } from '../hooks/use-transactions';
+import { FilterPanel } from './FilterPanel';
 
 // The sign carries the meaning, so it does not depend on color.
 const signed = ({ kind, amount_cents }: Transaction) =>
@@ -19,7 +21,14 @@ const signed = ({ kind, amount_cents }: Transaction) =>
 type TransactionListProps = { onCreate: () => void; onEdit: (id: string) => void };
 
 export function TransactionList({ onCreate, onEdit }: TransactionListProps) {
-  const list = useTransactionList();
+  const { month, onlyMonth, kind, accountId, categoryId } = useFilters();
+  const filtered = onlyMonth || Boolean(kind ?? accountId ?? categoryId);
+  const list = useTransactionList({
+    month: onlyMonth ? month : null,
+    kind,
+    accountId,
+    categoryId,
+  });
 
   const content = () => {
     if (list.data === undefined) {
@@ -35,7 +44,11 @@ export function TransactionList({ onCreate, onEdit }: TransactionListProps) {
         keyExtractor={(item) => item.id}
         contentContainerStyle={styles.list}
         ListEmptyComponent={
-          <EmptyState title="Nenhuma transação" description="Registre a primeira." />
+          filtered ? (
+            <EmptyState title="Nada com esses filtros" description="Ajuste ou limpe os filtros." />
+          ) : (
+            <EmptyState title="Nenhuma transação" description="Registre a primeira." />
+          )
         }
         renderItem={({ item }) => {
           const title = item.description || item.categories.name;
@@ -73,6 +86,7 @@ export function TransactionList({ onCreate, onEdit }: TransactionListProps) {
 
   return (
     <>
+      <FilterPanel />
       <View style={styles.fill}>{content()}</View>
       <Button label="Nova transação" onPress={onCreate} />
     </>

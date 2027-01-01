@@ -1,4 +1,12 @@
-import { formatDate, maskDate, parseDate, todayIso } from './dates';
+import {
+  addMonths,
+  formatDate,
+  maskDate,
+  monthLabel,
+  monthRange,
+  parseDate,
+  todayIso,
+} from './dates';
 
 describe('parseDate', () => {
   it.each([
@@ -31,4 +39,19 @@ it.each([
   ['01/01/20279', '01/01/2027'],
 ])('masks %p as %p', (typed, masked) => {
   expect(maskDate(typed)).toBe(masked);
+});
+
+it.each([
+  ['2027-01', -1, '2026-12'],
+  ['2026-12', 1, '2027-01'],
+])('moves %s by %i months', (month, offset, expected) => {
+  expect(addMonths(month, offset)).toBe(expected);
+});
+
+it('names a month in Portuguese', () => {
+  expect(monthLabel('2027-03')).toBe('Março de 2027');
+});
+
+it('gives the first day of the month and of the next one', () => {
+  expect(monthRange('2026-12')).toEqual({ start: '2026-12-01', nextStart: '2027-01-01' });
 });

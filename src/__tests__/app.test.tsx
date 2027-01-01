@@ -16,7 +16,7 @@ describe('navigation', () => {
     await openApp();
 
     expect(screen).toHavePathname('/');
-    expect(screen.getByRole('header', { name: 'Sem movimentações' })).toBeOnTheScreen();
+    expect(await screen.findByRole('header', { name: 'Sem movimentações' })).toBeOnTheScreen();
   });
 
   it.each([

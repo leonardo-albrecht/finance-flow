@@ -152,7 +152,7 @@ it('loads the following pages by cursor, without gaps or repeats', async () => {
 
 it('offers a retry when the list cannot be loaded', async () => {
   seed('transactions', [market]);
-  failNextRequest(0, '');
+  failNextRequest('transactions', 0, '');
   await openApp('/transactions');
 
   await press('Tentar novamente');

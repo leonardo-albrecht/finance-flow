@@ -5,6 +5,7 @@ import {
   type Cursor,
   deleteTransaction,
   getTransaction,
+  type ListFilters,
   listTransactions,
   PAGE_SIZE,
   updateTransaction,
@@ -14,10 +15,10 @@ import type { TransactionValues } from '../schemas/transaction-schema';
 const KEY = ['transactions'] as const;
 const firstPage = (): Cursor | null => null;
 
-export const useTransactionList = () =>
+export const useTransactionList = (filters: ListFilters) =>
   useInfiniteQuery({
-    queryKey: [...KEY, 'list'],
-    queryFn: ({ pageParam }) => listTransactions(pageParam),
+    queryKey: [...KEY, 'list', filters],
+    queryFn: ({ pageParam }) => listTransactions(pageParam, filters),
     initialPageParam: firstPage(),
     getNextPageParam: (page) => (page.length === PAGE_SIZE ? page.at(-1) : undefined),
   });
