@@ -12,7 +12,13 @@ Personal finance app for Android and iOS, built with React Native and Expo.
 - Monthly summary and filters (implemented)
 - Budgets per category (implemented)
 
-Screenshots are pending: they will be taken once the app has been checked on a device.
+## Screenshots
+
+Taken on an Android phone, with sample data. The app's interface is in Portuguese.
+
+| Summary                                                                                                                            | Transactions                                                                                          | Budgets                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| <img src="docs/screenshots/summary.png" width="260" alt="Monthly summary with balance, income, expenses and spending by category"> | <img src="docs/screenshots/transactions.png" width="260" alt="Transaction list with a filter button"> | <img src="docs/screenshots/budgets.png" width="260" alt="Budget shown as exceeded, in words and with a red bar"> |
 
 ## Tech stack
 
