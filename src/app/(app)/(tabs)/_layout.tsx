@@ -9,7 +9,16 @@ type IconName = ComponentProps<typeof Ionicons>['name'];
 const icon = (name: IconName) =>
   function TabIcon({ focused, size }: { focused: boolean; size: number }) {
     const color = focused ? colors.primary : colors.textMuted;
-    return <Ionicons name={name} color={color} size={size} />;
+    // The icon is a font glyph: Android would add it to what the tab announces.
+    return (
+      <Ionicons
+        name={name}
+        color={color}
+        size={size}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+      />
+    );
   };
 
 export default function TabsLayout() {

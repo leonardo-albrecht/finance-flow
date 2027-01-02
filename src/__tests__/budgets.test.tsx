@@ -1,4 +1,4 @@
-import { act, fireEvent, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, waitFor, within } from '@testing-library/react-native';
 import { renderRouter, screen } from 'expo-router/testing-library';
 import { Alert, type AlertButton } from 'react-native';
 
@@ -58,6 +58,20 @@ it('shows spending against each limit of the month, in words', async () => {
   ).toBeOnTheScreen();
   expect(screen.getByText('R$ 0,00 de R$ 200,00 (0%) · Restam R$ 200,00')).toBeOnTheScreen();
   expect(screen.getAllByRole('button', { name: /Editar orçamento/ })).toHaveLength(2);
+});
+
+it('draws the progress bar inside the card that opens the budget', async () => {
+  seed('budgets', [{ ...budget, limit_cents: 120000 }]);
+  await openApp('/budgets');
+
+  const card = await screen.findByRole('button', {
+    name: 'Editar orçamento de Alimentação: R$ 600,00 de R$ 1.200,00 (50%) · Restam R$ 600,00',
+  });
+  const bar = within(card).getByTestId('budget-progress');
+  expect(bar).toHaveStyle({ width: '50%' });
+  await fireEvent.press(bar);
+
+  expect(screen).toHavePathname('/budgets/b1');
 });
 
 it('creates a budget for a category that has none this month', async () => {

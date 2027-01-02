@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors, minTouchTarget, radius, spacing, typography } from '@/theme';
@@ -8,9 +9,13 @@ type ListRowProps = {
   swatch?: string;
   accessibilityLabel: string;
   onPress: () => void;
+  /** Visual extras shown under the texts. Screen readers only get the accessibilityLabel. */
+  children?: ReactNode;
 };
 
-export function ListRow({ title, description, swatch, accessibilityLabel, onPress }: ListRowProps) {
+export function ListRow(props: ListRowProps) {
+  const { title, description, swatch, accessibilityLabel, onPress, children } = props;
+
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,6 +27,7 @@ export function ListRow({ title, description, swatch, accessibilityLabel, onPres
       <View style={styles.texts}>
         <Text style={styles.title}>{title}</Text>
         {description ? <Text style={styles.description}>{description}</Text> : null}
+        {children}
       </View>
     </Pressable>
   );

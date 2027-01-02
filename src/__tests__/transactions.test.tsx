@@ -58,6 +58,17 @@ it('lists transactions with sign, date and account', async () => {
   expect(screen.getByText('- R$ 10,00 · 01/01/2027 · Banco')).toBeOnTheScreen();
   expect(screen.getByText('+ R$ 10,00 · 01/01/2027 · Banco')).toBeOnTheScreen();
   expect(screen.getByText('Salário')).toBeOnTheScreen();
+  // Screen readers often skip a lone "-" or "+", so the label says the kind in words.
+  expect(
+    screen.getByRole('button', {
+      name: 'Editar Mercado, despesa de R$ 10,00, 01/01/2027, Banco',
+    }),
+  ).toBeOnTheScreen();
+  expect(
+    screen.getByRole('button', {
+      name: 'Editar Salário, receita de R$ 10,00, 01/01/2027, Banco',
+    }),
+  ).toBeOnTheScreen();
 });
 
 it('creates a transaction', async () => {
