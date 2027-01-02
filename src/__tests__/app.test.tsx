@@ -33,6 +33,14 @@ describe('navigation', () => {
     expect(await screen.findByRole('header', { name: title })).toBeOnTheScreen();
   });
 
+  it('hides the tab icons, which are font glyphs, from screen readers', async () => {
+    await openApp('/settings');
+    const glyph = /^\p{Co}$/u;
+
+    expect(screen.getAllByText(glyph, { includeHiddenElements: true })).not.toHaveLength(0);
+    expect(screen.queryAllByText(glyph, { includeHiddenElements: false })).toHaveLength(0);
+  });
+
   it.each([
     ['Contas', '/accounts'],
     ['Categorias', '/categories'],

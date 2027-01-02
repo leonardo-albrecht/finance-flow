@@ -16,7 +16,7 @@ export function MonthPicker({ month, onChange }: MonthPickerProps) {
         variant="secondary"
         onPress={() => onChange(addMonths(month, -1))}
       />
-      <Text accessibilityRole="header" style={styles.month}>
+      <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={styles.month}>
         {monthLabel(month)}
       </Text>
       <Button

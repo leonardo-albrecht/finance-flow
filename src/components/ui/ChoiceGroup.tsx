@@ -53,8 +53,10 @@ const styles = StyleSheet.create({
   option: {
     flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: spacing.xs,
     minHeight: minTouchTarget,
+    minWidth: minTouchTarget,
     paddingHorizontal: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,

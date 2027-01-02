@@ -139,6 +139,16 @@ describe('transaction filters', () => {
     for (const title of shown) expect(await screen.findByText(title)).toBeOnTheScreen();
   });
 
+  it('tells screen readers whether the filters are open', async () => {
+    await openApp('/transactions');
+    await screen.findByText('Mercado');
+    expect(screen.getByRole('button', { name: 'Filtros' })).toBeCollapsed();
+
+    await press('Filtros');
+
+    expect(screen.getByRole('button', { name: 'Filtros' })).toBeExpanded();
+  });
+
   it('says when the filters match nothing, and clears them', async () => {
     await openApp('/transactions');
     await press('Filtros');

@@ -19,6 +19,10 @@ import { FilterPanel } from './FilterPanel';
 const signed = ({ kind, amount_cents }: Transaction) =>
   `${kind === 'income' ? '+' : '-'} ${formatMoney(amount_cents)}`;
 
+// Screen readers may skip a lone sign, so they get the kind in words.
+const spoken = ({ kind, amount_cents }: Transaction) =>
+  `${kind === 'income' ? 'receita' : 'despesa'} de ${formatMoney(amount_cents)}`;
+
 type TransactionListProps = { onCreate: () => void; onEdit: (id: string) => void };
 
 export function TransactionList({ onCreate, onEdit }: TransactionListProps) {
@@ -59,7 +63,7 @@ export function TransactionList({ onCreate, onEdit }: TransactionListProps) {
               title={title}
               swatch={item.categories.color}
               description={`${signed(item)} · ${date} · ${item.accounts.name}`}
-              accessibilityLabel={`Editar ${title}, ${signed(item)}, ${date}, ${item.accounts.name}`}
+              accessibilityLabel={`Editar ${title}, ${spoken(item)}, ${date}, ${item.accounts.name}`}
               onPress={() => onEdit(item.id)}
             />
           );

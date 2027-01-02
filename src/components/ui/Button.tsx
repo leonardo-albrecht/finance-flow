@@ -7,19 +7,28 @@ type ButtonProps = {
   onPress: () => void;
   variant?: 'primary' | 'secondary';
   disabled?: boolean;
+  /** Set on buttons that show or hide content, so screen readers announce the state. */
+  expanded?: boolean;
   /** Needed when the visible label is only a symbol. */
   accessibilityLabel?: string;
 };
 
 export function Button(props: ButtonProps) {
-  const { label, onPress, variant = 'primary', disabled = false, accessibilityLabel } = props;
+  const {
+    label,
+    onPress,
+    variant = 'primary',
+    disabled = false,
+    expanded,
+    accessibilityLabel,
+  } = props;
   const isPrimary = variant === 'primary';
 
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled }}
+      accessibilityState={{ disabled, expanded }}
       disabled={disabled}
       onPress={onPress}
       style={({ pressed }) => [

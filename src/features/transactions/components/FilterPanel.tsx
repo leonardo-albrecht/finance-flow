@@ -89,6 +89,7 @@ export function FilterPanel() {
       <Button
         label={active > 0 ? `Filtros (${active})` : 'Filtros'}
         variant="secondary"
+        expanded={open}
         onPress={() => setOpen((value) => !value)}
       />
       {active > 0 ? (
