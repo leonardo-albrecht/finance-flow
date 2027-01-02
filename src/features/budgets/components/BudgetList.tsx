@@ -45,16 +45,16 @@ export function BudgetList({ onCreate, onEdit }: BudgetListProps) {
                     const text = `${formatMoney(spent)} de ${formatMoney(item.limit_cents)} (${percent}%) · ${message}`;
 
                     return (
-                      <View style={styles.item}>
-                        <ListRow
-                          title={item.categories.name}
-                          description={text}
-                          swatch={item.categories.color}
-                          accessibilityLabel={`Editar orçamento de ${item.categories.name}: ${text}`}
-                          onPress={() => onEdit(item.id)}
-                        />
+                      <ListRow
+                        title={item.categories.name}
+                        description={text}
+                        swatch={item.categories.color}
+                        accessibilityLabel={`Editar orçamento de ${item.categories.name}: ${text}`}
+                        onPress={() => onEdit(item.id)}
+                      >
                         <View style={styles.track}>
                           <View
+                            testID="budget-progress"
                             style={[
                               styles.bar,
                               {
@@ -64,7 +64,7 @@ export function BudgetList({ onCreate, onEdit }: BudgetListProps) {
                             ]}
                           />
                         </View>
-                      </View>
+                      </ListRow>
                     );
                   }}
                 />
@@ -81,7 +81,6 @@ export function BudgetList({ onCreate, onEdit }: BudgetListProps) {
 const styles = StyleSheet.create({
   fill: { flex: 1 },
   list: { flexGrow: 1, gap: spacing.md },
-  item: { gap: spacing.xs },
   track: { height: spacing.sm, borderRadius: radius.md, backgroundColor: colors.track },
   bar: { height: spacing.sm, borderRadius: radius.md },
 });
